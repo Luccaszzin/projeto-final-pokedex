@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta
+      name="description"
+      content="PokéDex Trilha — projeto final dos Entregáveis 7 e 8 da trilha React: SPA com React Router, Context API, tema claro/escuro persistido, favoritos e consumo da PokeAPI."
+    />
+    <meta name="author" content="Lucas (Luccaszzin)" />
+    <meta name="theme-color" content="#4f46e5" />
+    <meta property="og:title" content="PokéDex Trilha · Projeto Final da Trilha React" />
+    <meta
+      property="og:description"
+      content="SPA completa em React 18 + Vite + Tailwind com rotas, tema claro/escuro persistido, favoritos e PokeAPI."
+    />
+    <meta property="og:type" content="website" />
+    <title>PokéDex Trilha · Projeto Final da Trilha React</title>
+    <script>
+      // Aplica o tema antes do primeiro paint para o app não "piscar" branco.
+      ;(function () {
+        try {
+          var bruto = window.localStorage.getItem('trilha-react:tema')
+          var salvo = bruto === null ? null : JSON.parse(bruto)
+          var tema =
+            salvo === 'light' || salvo === 'dark'
+              ? salvo
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light'
+          var raiz = document.documentElement
+          raiz.classList.toggle('dark', tema === 'dark')
+          raiz.style.colorScheme = tema
+        } catch (erro) {
+          document.documentElement.style.colorScheme = 'light'
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

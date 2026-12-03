@@ -1,0 +1,35 @@
+{
+  "name": "projeto-final-pokedex",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "PokéDex Trilha — projeto final (Entregáveis 7 e 8) da trilha React do curso de Interfaces Dinâmicas e Reativas.",
+  "author": "Lucas (Luccaszzin)",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "deploy": "npm run build && gh-pages -d dist"
+  },
+  "dependencies": {
+    "clsx": "2.1.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-router-dom": "6.30.6"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@vitejs/plugin-react": "4.7.0",
+    "autoprefixer": "10.7.1",
+    "eslint": "^9.39.1",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.24",
+    "gh-pages": "^6.3.0",
+    "globals": "^15.15.0",
+    "postcss": "8.5.34",
+    "tailwindcss": "3.4.19",
+    "vite": "5.4.21"
+  }
+}
