@@ -4,9 +4,10 @@
 [![Vite](https://img.shields.io/badge/Vite-5.4.21-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4.19-38BDF8?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-22c55e)](./LICENSE)
-[![Deploy](https://img.shields.io/badge/deploy-GitHub%20Pages-4f46e5?logo=github)](https://luccaszzin.github.io/projeto-final-pokedex/)
+[![Deploy](https://img.shields.io/badge/deploy-Vercel-000000?logo=vercel&logoColor=white)](https://projeto-final-pokedex-tawny.vercel.app/)
+[![GitHub Pages](https://img.shields.io/badge/espelho-GitHub%20Pages-4f46e5?logo=github)](https://luccaszzin.github.io/projeto-final-pokedex/)
 
-**🔗 Deploy:** https://luccaszzin.github.io/projeto-final-pokedex/ · **📦 Repositório:** https://github.com/Luccaszzin/projeto-final-pokedex · **🎓 Contexto:** Entregáveis 7 e 8 — Desenvolvimento de Interfaces Dinâmicas e Reativas (FRONTEND FAIXAS AZUIS).
+**🔗 Deploy (Vercel):** https://projeto-final-pokedex-tawny.vercel.app/ · **🔁 Espelho (GitHub Pages):** https://luccaszzin.github.io/projeto-final-pokedex/ · **📦 Repositório:** https://github.com/Luccaszzin/projeto-final-pokedex · **🎓 Contexto:** Entregáveis 7 e 8 — Desenvolvimento de Interfaces Dinâmicas e Reativas (FRONTEND FAIXAS AZUIS).
 
 ---
 
@@ -205,15 +206,17 @@ O app não precisa de chave de API nem de `.env`: a PokeAPI é pública. A únic
 
 ## Deploy
 
-O projeto está publicado no **GitHub Pages** em https://luccaszzin.github.io/projeto-final-pokedex/.
+O projeto está publicado na **Vercel** em **https://projeto-final-pokedex-tawny.vercel.app/** e espelhado no **GitHub Pages** em https://luccaszzin.github.io/projeto-final-pokedex/.
 
-Como o Pages serve o site a partir de uma subpasta (`/projeto-final-pokedex/`), o `vite.config.js` lê `VITE_BASE_PATH` para acertar os caminhos dos assets:
+Na Vercel a configuração é a padrão do Vite: `npm run build` gera `dist/` e o site vive na raiz do domínio, então o `base` do Vite fica `/` e nenhuma variável de ambiente é necessária.
+
+No Pages o site fica dentro de uma subpasta (`/projeto-final-pokedex/`), então é ali que o `VITE_BASE_PATH` entra:
 
 ```bash
 VITE_BASE_PATH=/projeto-final-pokedex/ npm run build
 ```
 
-O script `npm run deploy` (opcional) publica a pasta `dist/` na branch `gh-pages` com o `gh-pages`. O `basename` do `BrowserRouter` vem de `import.meta.env.BASE_URL`, então as rotas continuam funcionando dentro da subpasta.
+O script `npm run deploy` (opcional) publica a pasta `dist/` na branch `gh-pages` com o `gh-pages`. O `basename` do `BrowserRouter` vem de `import.meta.env.BASE_URL`, então o mesmo código roda nos dois provedores — na raiz ou em subpasta — sem alterar uma linha de componente.
 
 ### SPA fallback
 
@@ -233,7 +236,7 @@ A correção é mandar qualquer rota desconhecida para o `index.html` e deixar o
   { "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }] }
   ```
 
-- **GitHub Pages** — não lê `_redirects` nem `vercel.json`; por isso o app principal funciona sempre a partir de `/` e a página 404 do app cobre os endereços inválidos. Para deep links em produção no Pages, a alternativa é publicar um `404.html` igual ao `index.html` (ou usar `HashRouter`, que troca URLs bonitas por `/#/pokemon/25`).
+- **GitHub Pages** — não lê `_redirects` nem `vercel.json`. Por isso o deploy publica na branch `gh-pages` um `404.html` idêntico ao `index.html`: o Pages responde 404 para uma rota desconhecida, serve esse arquivo, o app carrega e o React Router resolve o caminho. É o mesmo efeito do rewrite, com uma diferença que vale registrar: na Vercel `/pokemon/25` responde **200**; no Pages responde **404 com o app renderizado**. A tela funciona igual, mas o status HTTP só é cosmético na Vercel. A alternativa radical seria `HashRouter`, que troca URLs bonitas por `/#/pokemon/25`.
 
 ---
 
@@ -301,7 +304,8 @@ Se eu fosse refazer, mudaria algumas coisas. Começaria o README no primeiro dia
 
 - [x] Build de produção funcionando com `npm run build` (saída em `dist/`).
 - [x] `base` configurável por `VITE_BASE_PATH` para publicar em subpasta.
-- [x] Deploy público no GitHub Pages: https://luccaszzin.github.io/projeto-final-pokedex/
+- [x] Deploy público na Vercel: https://projeto-final-pokedex-tawny.vercel.app/
+- [x] Espelho no GitHub Pages: https://luccaszzin.github.io/projeto-final-pokedex/
 - [x] Fallback de SPA com `public/_redirects` e `vercel.json`.
 - [x] README de portfólio com as 14 seções, badges, sumário e tabela de componentes.
 - [x] Prints de tela de desktop e mobile documentados em `docs/screenshots/`.
