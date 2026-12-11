@@ -218,6 +218,16 @@ VITE_BASE_PATH=/projeto-final-pokedex/ npm run build
 
 O script `npm run deploy` (opcional) publica a pasta `dist/` na branch `gh-pages` com o `gh-pages`. O `basename` do `BrowserRouter` vem de `import.meta.env.BASE_URL`, então o mesmo código roda nos dois provedores — na raiz ou em subpasta — sem alterar uma linha de componente.
 
+### Publicar novamente
+
+```bash
+npm install -g vercel     # uma única vez
+vercel login              # uma única vez, autentica no navegador
+vercel --prod             # publica a pasta atual em produção
+```
+
+`vercel` sem `--prod` gera um *preview* com URL temporária: o endereço oficial só muda com `--prod`. Para conferir o que está no ar, `vercel ls`; para voltar ao deploy anterior, `vercel rollback`.
+
 ### SPA fallback
 
 Uma SPA com `BrowserRouter` tem URLs de verdade (`/pokemon/25`), mas o servidor não tem esses arquivos. Sem fallback, abrir **https://luccaszzin.github.io/projeto-final-pokedex/pokemon/25** direto (colar o link no WhatsApp, atualizar a página com F5) devolve **404** — o servidor procura um arquivo `pokemon/25/index.html` que não existe.
